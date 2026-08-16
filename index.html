@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AshwinLoop</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0b0d12;
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    height:65px;
+    background:#11141b;
+    border-bottom:1px solid #252a35;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 18px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#6c63ff;
+}
+
+.header-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.icon-btn{
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:50%;
+    background:#1c2029;
+    color:white;
+    font-size:18px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    padding:15px 12px 90px;
+}
+
+.stories{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding:8px 0 18px;
+}
+
+.story{
+    min-width:70px;
+    text-align:center;
+    font-size:12px;
+}
+
+.story-circle{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    margin:auto auto 5px;
+    background:linear-gradient(135deg,#6c63ff,#ff4ecd);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    border:3px solid #11141b;
+    outline:2px solid #6c63ff;
+}
+
+.card{
+    background:#12151d;
+    border:1px solid #252a35;
+    border-radius:16px;
+    margin-bottom:15px;
+    overflow:hidden;
+}
+
+.post-head{
+    display:flex;
+    align-items:center;
+    padding:13px;
+    gap:10px;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6c63ff,#ff4ecd);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.user-info{
+    flex:1;
+}
+
+.user-info b{
+    display:block;
+}
+
+.user-info small{
+    color:#8d94a5;
+}
+
+.post-text{
+    padding:0 14px 14px;
+    line-height:1.5;
+}
+
+.post-image{
+    height:260px;
+    background:linear-gradient(135deg,#201b4b,#61295d);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:50px;
+}
+
+.actions{
+    display:flex;
+    justify-content:space-around;
+    border-top:1px solid #252a35;
+    padding:10px;
+}
+
+.actions button{
+    background:none;
+    border:0;
+    color:#aeb4c2;
+    font-size:15px;
+    padding:6px 12px;
+}
+
+.actions button:hover{
+    color:white;
+}
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:65px;
+    background:#11141b;
+    border-top:1px solid #252a35;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:20;
+}
+
+.bottom-nav button{
+    background:none;
+    border:0;
+    color:#9ba2b2;
+    font-size:11px;
+}
+
+.bottom-nav button div{
+    font-size:21px;
+    margin-bottom:3px;
+}
+
+.bottom-nav button.active{
+    color:#7b72ff;
+}
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+.search-box{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #303644;
+    background:#171b24;
+    color:white;
+    margin-bottom:15px;
+    outline:none;
+}
+
+.create-box{
+    padding:14px;
+}
+
+.create-box textarea{
+    width:100%;
+    height:100px;
+    resize:none;
+    border:0;
+    outline:none;
+    background:#191d26;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.primary{
+    background:#6c63ff;
+    border:0;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.list-item{
+    padding:16px;
+    border-bottom:1px solid #252a35;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.list-item:last-child{
+    border-bottom:0;
+}
+
+.profile{
+    text-align:center;
+    padding:25px 10px;
+}
+
+.profile .avatar{
+    width:90px;
+    height:90px;
+    margin:auto auto 12px;
+    font-size:30px;
+}
+
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin:20px 0;
+}
+
+.stats b{
+    display:block;
+    font-size:20px;
+}
+
+.muted{
+    color:#8d94a5;
+}
+
+h2{
+    margin:10px 0 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Ashwin<span>Loop</span></div>
+
+    <div class="header-buttons">
+        <button class="icon-btn" onclick="showSection('search')">🔎</button>
+        <button class="icon-btn" onclick="showSection('notifications')">🔔</button>
+    </div>
+</header>
+
+
+<main class="container">
+
+<!-- HOME -->
+<section id="home" class="section active">
+
+    <div class="stories">
+
+        <div class="story">
+            <div class="story-circle">＋</div>
+            Your Story
+        </div>
+
+        <div class="story">
+            <div class="story-circle">🔥</div>
+            Rahul
+        </div>
+
+        <div class="story">
+            <div class="story-circle">🎮</div>
+            Gamer
+        </div>
+
+        <div class="story">
+            <div class="story-circle">🎵</div>
+            Music
+        </div>
+
+        <div class="story">
+            <div class="story-circle">🚀</div>
+            Tech
+        </div>
+
+    </div>
+
+
+    <div id="posts"></div>
+
+</section>
+
+
+<!-- SEARCH -->
+<section id="search" class="section">
+
+    <h2>Search AshwinLoop</h2>
+
+    <input
+        id="searchInput"
+        class="search-box"
+        placeholder="Search people, posts or communities..."
+        oninput="searchContent()"
+    >
+
+    <div id="searchResults"></div>
+
+</section>
+
+
+<!-- CREATE -->
+<section id="create" class="section">
+
+    <h2>Create a Post</h2>
+
+    <div class="card create-box">
+
+        <textarea
+            id="postText"
+            placeholder="What's happening?"
+        ></textarea>
+
+        <button class="primary" onclick="createPost()">
+            Publish Post
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- COMMUNITIES -->
+<section id="communities" class="section">
+
+    <h2>Communities</h2>
+
+    <div class="card">
+
+        <div class="list-item">
+            <div class="avatar">💻</div>
+            <div>
+                <b>Tech World</b>
+                <small class="muted">12.5K members</small>
+            </div>
+        </div>
+
+        <div class="list-item">
+            <div class="avatar">🎮</div>
+            <div>
+                <b>Gaming Zone</b>
+                <small class="muted">8.2K members</small>
+            </div>
+        </div>
+
+        <div class="list-item">
+            <div class="avatar">📚</div>
+            <div>
+                <b>Student Hub</b>
+                <small class="muted">15.8K members</small>
+            </div>
+        </div>
+
+        <div class="list-item">
+            <div class="avatar">🎬</div>
+            <div>
+                <b>Creator Studio</b>
+                <small class="muted">6.7K members</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHAT -->
+<section id="chat" class="section">
+
+    <h2>Messages</h2>
+
+    <div class="card">
+
+        <div class="list-item">
+            <div class="avatar">A</div>
+            <div>
+                <b>Alex</b>
+                <small class="muted">Hey! Welcome to AshwinLoop.</small>
+            </div>
+        </div>
+
+        <div class="list-item">
+            <div class="avatar">R</div>
+            <div>
+                <b>Rahul</b>
+                <small class="muted">Check out my new post 🔥</small>
+            </div>
+        </div>
+
+        <div class="list-item">
+            <div class="avatar">S</div>
+            <div>
+                <b>Study Group</b>
+                <small class="muted">New discussion started.</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="section">
+
+    <h2>Notifications</h2>
+
+    <div class="card">
+
+        <div class="list-item">
+            ❤️
+            <div>
+                <b>Rahul liked your post</b>
+                <small class="muted">2 minutes ago</small>
+            </div>
+        </div>
+
+        <div class="list-item">
+            👤
+            <div>
+                <b>Alex started following you</b>
+                <small class="muted">10 minutes ago</small>
+            </div>
+        </div>
+
+        <div class="list-item">
+            💬
+            <div>
+                <b>Someone commented on your post</b>
+                <small class="muted">1 hour ago</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROFILE -->
+<section id="profile" class="section">
+
+    <div class="card profile">
+
+        <div class="avatar">A</div>
+
+        <h2>Ashwin</h2>
+
+        <p class="muted">
+            Creator • Tech • Ideas
+        </p>
+
+        <div class="stats">
+
+            <div>
+                <b id="postCount">0</b>
+                Posts
+            </div>
+
+            <div>
+                <b>1.2K</b>
+                Followers
+            </div>
+
+            <div>
+                <b>184</b>
+                Following
+            </div>
+
+        </div>
+
+        <button class="primary">
+            Edit Profile
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- NAVIGATION -->
+<nav class="bottom-nav">
+
+    <button class="active" onclick="showSection('home',this)">
+        <div>🏠</div>
+        Home
+    </button>
+
+    <button onclick="showSection('search',this)">
+        <div>🔎</div>
+        Search
+    </button>
+
+    <button onclick="showSection('create',this)">
+        <div>➕</div>
+        Create
+    </button>
+
+    <button onclick="showSection('chat',this)">
+        <div>💬</div>
+        Chat
+    </button>
+
+    <button onclick="showSection('profile',this)">
+        <div>👤</div>
+        Profile
+    </button>
+
+</nav>
+
+
+<script>
+
+let posts = [
+    {
+        user:"Ashwin",
+        text:"Welcome to AshwinLoop 🚀 This is a new kind of social network.",
+        likes:24,
+        comments:5
+    },
+    {
+        user:"Rahul",
+        text:"What should we build next on AshwinLoop? 🔥",
+        likes:17,
+        comments:3
+    }
+];
+
+
+function renderPosts(){
+
+    const container = document.getElementById("posts");
+
+    container.innerHTML = "";
+
+    posts.forEach((post,index)=>{
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        card.innerHTML = `
+
+            <div class="post-head">
+
+                <div class="avatar">
+                    ${post.user.charAt(0)}
+                </div>
+
+                <div class="user-info">
+                    <b>${post.user}</b>
+                    <small>Just now</small>
+                </div>
+
+                <button class="icon-btn">⋮</button>
+
+            </div>
+
+            <div class="post-text">
+                ${post.text}
+            </div>
+
+            <div class="post-image">
+                ✨
+            </div>
+
+            <div class="actions">
+
+                <button onclick="likePost(${index})">
+                    ❤️ ${post.likes}
+                </button>
+
+                <button onclick="commentPost(${index})">
+                    💬 ${post.comments}
+                </button>
+
+                <button onclick="sharePost()">
+                    ↗ Share
+                </button>
+
+                <button onclick="savePost()">
+                    🔖 Save
+                </button>
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+    document.getElementById("postCount").innerText = posts.length;
+}
+
+
+function createPost(){
+
+    const text =
+        document.getElementById("postText").value.trim();
+
+    if(!text){
+
+        alert("Please write something first.");
+
+        return;
+    }
+
+    posts.unshift({
+
+        user:"Ashwin",
+
+        text:text,
+
+        likes:0,
+
+        comments:0
+
+    });
+
+    document.getElementById("postText").value="";
+
+    renderPosts();
+
+    showSection("home");
+
+}
+
+
+function likePost(index){
+
+    posts[index].likes++;
+
+    renderPosts();
+
+}
+
+
+function commentPost(index){
+
+    const comment =
+        prompt("Write your comment:");
+
+    if(comment){
+
+        posts[index].comments++;
+
+        renderPosts();
+
+    }
+
+}
+
+
+function sharePost(){
+
+    alert("Post share feature selected!");
+
+}
+
+
+function savePost(){
+
+    alert("Post saved!");
+
+}
+
+
+function searchContent(){
+
+    const value =
+        document.getElementById("searchInput").value.toLowerCase();
+
+    const result =
+        document.getElementById("searchResults");
+
+    result.innerHTML="";
+
+    if(!value){
+
+        return;
+
+    }
+
+    posts
+    .filter(post =>
+        post.text.toLowerCase().includes(value) ||
+        post.user.toLowerCase().includes(value)
+    )
+    .forEach(post=>{
+
+        const div =
+            document.createElement("div");
+
+        div.className="card";
+
+        div.style.padding="15px";
+
+        div.innerHTML=`
+
+            <b>${post.user}</b>
+
+            <p style="margin-top:8px">
+                ${post.text}
+            </p>
+
+        `;
+
+        result.appendChild(div);
+
+    });
+
+}
+
+
+function showSection(id,button){
+
+    document
+        .querySelectorAll(".section")
+        .forEach(section=>{
+            section.classList.remove("active");
+        });
+
+    document
+        .getElementById(id)
+        .classList.add("active");
+
+
+    document
+        .querySelectorAll(".bottom-nav button")
+        .forEach(btn=>{
+            btn.classList.remove("active");
+        });
+
+
+    if(button){
+
+        button.classList.add("active");
+
+    }
+
+}
+
+
+renderPosts();
+
+</script>
+
+</body>
+  </html>
